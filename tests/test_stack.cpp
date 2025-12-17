@@ -1,4 +1,3 @@
-// tests/test_stack.cpp
 #include <gtest/gtest.h>
 #include "../include/stack.h"
 #include "../include/person.h"
@@ -41,7 +40,7 @@ TEST(StackTest, Iterator) {
     Stack<int> stack;
     stack.push(1);
     stack.push(2);
-    stack.push(3);  // Top is 3, then 2, then 1
+    stack.push(3);
 
     auto it = stack.begin();
     EXPECT_EQ(*it, 3);

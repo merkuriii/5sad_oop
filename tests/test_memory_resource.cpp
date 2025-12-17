@@ -1,4 +1,3 @@
-// tests/test_memory_resource.cpp
 #include <gtest/gtest.h>
 #include "../include/memory_resource.h"
 #include <memory_resource>
@@ -32,7 +31,7 @@ TEST(MyMemoryResourceTest, MergingFreeBlocks) {
     void* p3 = mr.allocate(64);
     mr.deallocate(p1, 16);
     mr.deallocate(p3, 64);
-    mr.deallocate(p2, 32);  // Should merge all
+    mr.deallocate(p2, 32);
     void* p4 = mr.allocate(16 + 32 + 64);
     EXPECT_NE(p4, nullptr);
     mr.deallocate(p4, 16 + 32 + 64);
@@ -40,7 +39,7 @@ TEST(MyMemoryResourceTest, MergingFreeBlocks) {
 
 TEST(MyMemoryResourceTest, Alignment) {
     MyMemoryResource mr(1024);
-    void* p1 = mr.allocate(8, 16);  // Aligned to 16
+    void* p1 = mr.allocate(8, 16);
     uintptr_t addr = reinterpret_cast<uintptr_t>(p1);
     EXPECT_EQ(addr % 16, 0);
     mr.deallocate(p1, 8);

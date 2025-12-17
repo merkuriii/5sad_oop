@@ -26,22 +26,18 @@ void* MyMemoryResource::do_allocate(std::size_t bytes, std::size_t alignment) {
         if (adjust + bytes <= it->size) {
             void* aligned_ptr = reinterpret_cast<void*>(start + adjust);
             if (adjust > 0) {
-                // Split prefix
                 FreeBlock prefix = {it->ptr, adjust};
                 it = free_blocks.insert(it, prefix) + 1;
             }
             if (adjust + bytes < it->size) {
-                // Split suffix
                 it->ptr = reinterpret_cast<void*>(start + adjust + bytes);
                 it->size -= adjust + bytes;
             } else {
-                // Remove the block
                 free_blocks.erase(it);
             }
             return aligned_ptr;
         }
     }
-    // If no suitable block, throw (as per fixed strategy)
     throw std::bad_alloc();
 }
 

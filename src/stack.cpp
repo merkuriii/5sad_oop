@@ -70,7 +70,6 @@ typename Stack<T, Allocator>::iterator Stack<T, Allocator>::end() {
     return iterator(nullptr);
 }
 
-// Explicit instantiations for common types (to allow definitions in .cpp)
 template class Stack<int, std::pmr::polymorphic_allocator<int>>;
 template class Stack<Person, std::pmr::polymorphic_allocator<Person>>;
 template class Stack<int, std::allocator<int>>;

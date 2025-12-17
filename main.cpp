@@ -7,7 +7,7 @@
 
 
 int main() {
-    MyMemoryResource mr(1024 * 1024);  // 1MB arena
+    MyMemoryResource mr(1024 * 1024);
     std::pmr::polymorphic_allocator<int> int_alloc(&mr);
     Stack<int, std::pmr::polymorphic_allocator<int>> int_stack(int_alloc);
 

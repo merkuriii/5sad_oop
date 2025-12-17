@@ -7,7 +7,7 @@ struct Person {
     std::string name;
     int age;
 
-    Person() = default;  // Опционально, дефолтный конструктор
+    Person() = default;
     Person(std::string n, int a) : name(n), age(a) {}
 
     bool operator==(const Person& other) const {
